@@ -1,0 +1,157 @@
+# TradeIn 1.0 · Resale prices
+
+[English](Prices.md) · [Deutsch](Preisliste.md) · [Français](Prix.md)
+
+- Default offers in GTA dollars for build 1794606036. The standard and +50% columns show the same unmodified weapon, with the highest shop bonus in the second column of offers.
+- The basis is the price used for resale. An em dash means there is no cash price. ≈ marks an estimate for the Coil Shocker and 20 melee models. The K17 MCD, Moreland 850 and Mediator use lower shop prices where applicable.
+- The last column tests the most expensive option in each slot together with a 50% bonus. Some combinations may be impossible in play. Numbers in parentheses distinguish models that share a name.
+
+## Pistols
+
+| Model | Game price | Basis | Standard | +50% | Test with extras |
+|---|---:|---:|---:|---:|---:|
+| Scorpio Nipper .38 | 550 | 550 | 195 | 295 | 445 |
+| Girardi ES9 | 700 | 700 | 245 | 370 | 550 |
+| Klose K17 | 975 | 975 | 340 | 510 | 745 |
+| Duke 1922 | 1,050 | 1,050 | 370 | 555 | 820 |
+| Girardi ES18 | 1,550 | 1,550 | 545 | 820 | 1,135 |
+| Klose K17 MCD | 2,525 | 1,700 | 595 | 895 | 1,230 |
+| Schlamm DRX | 2,100 | 2,100 | 735 | 1,105 | 1,515 |
+| Fairview Kalinga .50 | 3,100 | 3,100 | 1,085 | 1,630 | 2,050 |
+
+## Revolvers
+
+| Model | Game price | Basis | Standard | +50% | Test with extras |
+|---|---:|---:|---:|---:|---:|
+| Wortham WCR1 | 600 | 600 | 210 | 315 | 430 |
+| Hawk & Little .38 | 1,075 | 1,075 | 375 | 565 | 780 |
+| Duke Mustang .357 | 1,800 | 1,800 | 630 | 945 | 1,300 |
+| Scorpio Akulus | 3,000 | 3,000 | 1,050 | 1,575 | 2,070 |
+| Hawk & Little Morgan | 3,300 | 3,300 | 1,155 | 1,735 | 2,250 |
+
+## SMGs
+
+| Model | Game price | Basis | Standard | +50% | Test with extras |
+|---|---:|---:|---:|---:|---:|
+| Wortham W-10 | 825 | 825 | 290 | 435 | 655 |
+| Zhang Wu Type 9 | 1,100 | 1,100 | 385 | 580 | 850 |
+| BZI Vatra | 1,200 | 1,200 | 420 | 630 | 885 |
+| Deever Tech DSG | 1,350 | 1,350 | 475 | 715 | 1,005 |
+| Schlamm DW-9 | 1,750 | 1,750 | 615 | 925 | 1,285 |
+| Vom Feuer VF5 | 2,325 | 2,325 | 815 | 1,225 | 1,680 |
+| Vom Feuer VF5C | 2,600 | 2,600 | 910 | 1,365 | 1,860 |
+| AdB PD-90 | 3,350 | 3,350 | 1,175 | 1,765 | 2,395 |
+
+## Assault rifles
+
+| Model | Game price | Basis | Standard | +50% | Test with extras |
+|---|---:|---:|---:|---:|---:|
+| Kozlov KZ-59 | 1,250 | 1,250 | 440 | 660 | 975 |
+| Duke 556 | 1,450 | 1,450 | 510 | 765 | 1,120 |
+| Kozlov Hind | 1,700 | 1,700 | 595 | 895 | 1,260 |
+| Hillinger Heathen | 2,450 | 2,450 | 860 | 1,290 | 1,800 |
+| AdB FRA | 2,875 | 2,875 | 1,005 | 1,510 | 2,115 |
+| Vom Feuer VF-G1 | 3,700 | 3,700 | 1,295 | 1,945 | 2,650 |
+
+## Rifles
+
+| Model | Game price | Basis | Standard | +50% | Test with extras |
+|---|---:|---:|---:|---:|---:|
+| Hawk & Little Mediator | 900 | 450 | 160 | 240 | 375 |
+| Wortham W-22 | 1,100 | 1,100 | 385 | 580 | 850 |
+| Wortham W-14 | 1,400 | 1,400 | 490 | 735 | 1,060 |
+| Hillinger M306 | 2,375 | 2,375 | 830 | 1,245 | 1,735 |
+| Hillinger M306 TMR | 2,550 | 2,550 | 895 | 1,345 | 1,855 |
+
+## Shotguns
+
+| Model | Game price | Basis | Standard | +50% | Test with extras |
+|---|---:|---:|---:|---:|---:|
+| Fortune & Son Moreland 850 | 700 | 350 | 125 | 190 | 295 |
+| Fortune & Son Gorse 425 | 850 | 850 | 300 | 450 | 660 |
+| Shrewsbury Drifter | 1,150 | 1,150 | 405 | 610 | 840 |
+| Shrewsbury Hobo | 1,325 | 1,325 | 465 | 700 | 900 |
+| Mason & Keen Longshot | 1,425 | 1,425 | 500 | 750 | 1,035 |
+| Mason & Keen Shortstraw | 1,625 | 1,625 | 570 | 855 | 1,105 |
+| Girardi AZ1200 | 2,300 | 2,300 | 805 | 1,210 | 1,690 |
+| Girardi Verro | 2,700 | 2,700 | 945 | 1,420 | 1,920 |
+| Girardi Super400 | 2,825 | 2,825 | 990 | 1,485 | 2,020 |
+| Kozlov KVGA-12 | 3,650 | 3,650 | 1,280 | 1,920 | 2,580 |
+| Goodwin Comshot 12 | 3,825 | 3,825 | 1,340 | 2,010 | 2,575 |
+
+## Sniper rifles
+
+| Model | Game price | Basis | Standard | +50% | Test with extras |
+|---|---:|---:|---:|---:|---:|
+| Fortune & Son Laird 350 | 950 | 950 | 335 | 505 | 745 |
+| Shrewsbury SM-69 | 1,850 | 1,850 | 650 | 975 | 1,380 |
+| Shrewsbury SMS-01 | 2,150 | 2,150 | 755 | 1,135 | 1,570 |
+| Fairview FF-SR | 2,950 | 2,950 | 1,035 | 1,555 | 2,115 |
+| Fairview FF-50 | 3,975 | 3,975 | 1,390 | 2,085 | 2,670 |
+
+## Machine guns
+
+| Model | Game price | Basis | Standard | +50% | Test with extras |
+|---|---:|---:|---:|---:|---:|
+| AdB M350 | 10,000 | 10,000 | 3,500 | 5,250 | 6,360 |
+| Goodwin LMG 6 | 15,250 | 15,250 | 5,340 | 8,010 | 9,060 |
+
+## Launchers
+
+| Model | Game price | Basis | Standard | +50% | Test with extras |
+|---|---:|---:|---:|---:|---:|
+| Hillinger Boomer | 12,000 | 12,000 | 4,200 | 6,300 | 6,825 |
+| Deever Tech GLR40 | 15,500 | 15,500 | 5,425 | 8,140 | 8,535 |
+| Hauners H-AT | 16,000 | 16,000 | 5,600 | 8,400 | 8,685 |
+
+## Special weapons
+
+| Model | Game price | Basis | Standard | +50% | Test with extras |
+|---|---:|---:|---:|---:|---:|
+| Arras Bullhead | 150 | 150 | 55 | 85 | 85 |
+| Arras Flasher | 375 | 375 | 130 | 195 | 195 |
+| Coil Shocker | 25 | ≈ 600 | 210 | 315 | 315 |
+
+## Blades
+
+| Model | Game price | Basis | Standard | +50% | Test with extras |
+|---|---:|---:|---:|---:|---:|
+| Vegetable Knife | — | ≈ 30 | 10 | 15 | 15 |
+| Chef's Knife | — | ≈ 45 | 15 | 25 | 25 |
+| Machete | 50 | 50 | 20 | 30 | 30 |
+| Cleaver | — | ≈ 55 | 20 | 30 | 30 |
+| Fillet Knife | — | ≈ 70 | 25 | 40 | 45 |
+| Hunting Knife | 125 | 125 | 45 | 70 | 85 |
+| Bushcraft Knife | 230 | 230 | 80 | 120 | 145 |
+| EDC Knife | 275 | 275 | 95 | 145 | 165 |
+| Combat Knife | 285 | 285 | 100 | 150 | 175 |
+| Switchblade | 290 | 290 | 100 | 150 | 175 |
+| Diving Knife | 300 | 300 | 105 | 160 | 180 |
+| Survival Knife | 315 | 315 | 110 | 165 | 190 |
+
+## Clubs
+
+| Model | Game price | Basis | Standard | +50% | Test with extras |
+|---|---:|---:|---:|---:|---:|
+| Pipe | — | ≈ 15 | 5 | 10 | 10 |
+| Aluminum Bat | 25 | 25 | 10 | 15 | 20 |
+| Claw Hammer | — | ≈ 25 | 10 | 15 | 15 |
+| Claw Hammer (2) | 25 | 25 | 10 | 15 | 15 |
+| Claw Hammer (3) | — | ≈ 25 | 10 | 15 | 15 |
+| Wrench | — | ≈ 25 | 10 | 15 | 15 |
+| Wrench (2) | — | ≈ 25 | 10 | 15 | 15 |
+| Mallet | — | ≈ 30 | 10 | 15 | 15 |
+| Club Hammer | — | ≈ 40 | 15 | 25 | 25 |
+| Crowbar | — | ≈ 45 | 15 | 25 | 25 |
+| Pipe Wrench | — | ≈ 45 | 15 | 25 | 25 |
+| Pipe Wrench (2) | — | ≈ 45 | 15 | 25 | 25 |
+| Shovel | — | ≈ 45 | 15 | 25 | 25 |
+| Shovel (2) | — | ≈ 45 | 15 | 25 | 25 |
+| Shovel (3) | — | ≈ 45 | 15 | 25 | 25 |
+| Spade | — | ≈ 45 | 15 | 25 | 25 |
+| Baseball Bat | 50 | 50 | 20 | 30 | 40 |
+| Pool Cue | 50 | 50 | 20 | 30 | 30 |
+| Sledgehammer | — | ≈ 85 | 30 | 45 | 45 |
+| Torque Wrench | — | ≈ 90 | 30 | 45 | 45 |
+| Brass Knuckles | 95 | 95 | 35 | 55 | 55 |
+| Baton | 160 | 160 | 55 | 85 | 85 |

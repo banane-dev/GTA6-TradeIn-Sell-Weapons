@@ -1,0 +1,103 @@
+TradeIn 1.0 | Sell Weapons at Gun Shops in GTA VI
+banane-dev  /  Story Mode only  /  Windows x64
+
+GTA VI 1.0.2.1 (build 1794606036)
+VODKA with native mods enabled and ViceHook (reference version 0.3.4)
+The game, launcher and loader are separate requirements.
+
+ENGLISH
+
+1. Make a separate manual save and close the game. In VODKA, open
+   Mods > Folders > Open folder. Copy TradeIn.asi, TradeIn.ini and
+   Localization\TradeIn into mods, beside ViceHook.dll. Merge the folders.
+   Keep your own INI when updating. INSTALL.txt and NOTICES.txt are for you.
+2. Start Story Mode. Highlight a carried, droppable weapon on the wheel to
+   check its value. Find a matching shop bonus on the map. Leave the buying
+   menu and focus on the clerk at a gun counter.
+3. Hold LT and press X for Sell weapons, or press X or V on the keyboard.
+   Select with up/down on the D-pad, left stick or arrow keys. B, Esc or
+   Backspace goes back. Tap A or Enter once to sell the highlighted item.
+   Removal starts immediately. The game must confirm it before TradeIn
+   credits the price once. Wait for the result before reloading.
+
+By default, each shop buys two weapons per rolling 24 in-game hours.
+Each slot returns separately. The whole payout must fit under the $20,000
+cash limit. Legendary weapons are protected by default.
+Language=Auto follows the game.
+
+To configure TradeIn, close the game and back up mods\TradeIn.ini.
+Change the values after = under [TradeIn], save and restart the game.
+English comments in the file explain all 18 options, their defaults
+and allowed values. Keep one entry per setting.
+
+If a sale is unresolved, check your cash and inventory before saving. Load
+your earlier save if either is wrong. The separate history in
+%LOCALAPPDATA%\TradeIn can keep an interrupted sale locked. Keep this folder.
+To uninstall, close the game and remove only TradeIn.asi, TradeIn.ini and
+Localization\TradeIn from mods. Sales saved in the game remain in effect.
+
+DEUTSCH
+
+1. Lege einen eigenen manuellen Spielstand an und beende das Spiel. Kopiere
+   TradeIn.asi, TradeIn.ini und Localization\TradeIn in den VODKA-Ordner
+   mods neben ViceHook.dll. Führe die Ordner zusammen. Behalte beim Update
+   deine eigene INI. Mit Language=de stellst du die Mod auf Deutsch.
+2. Markiere im Waffenrad eine getragene, ablegbare Waffe. Vergleiche den
+   Wert mit dem Filialbonus auf der Karte. Schließe das Kaufmenü und
+   fokussiere den Händler am Waffentresen.
+3. Halte LT und drücke X für „Waffen verkaufen“. Auf der Tastatur geht
+   X oder V. Wähle mit Steuerkreuz, linkem Stick oder Pfeiltasten hoch und
+   runter. B, Esc oder Rücktaste führt zurück. Einmal A oder Eingabe startet
+   sofort die Entfernung der Waffe. Sobald das Spiel sie bestätigt, wird
+   der Preis einmal gutgeschrieben. Warte vor dem Neuladen das Ergebnis ab.
+
+Standardmäßig kauft jede Filiale zwei Waffen in 24 Spielstunden. Jeder
+Platz wird einzeln frei. Das Bargeld darf einschließlich Auszahlung
+20.000 GTA-Dollar erreichen. Legendäre Waffen bleiben zunächst geschützt.
+
+Beende das Spiel und sichere mods\TradeIn.ini. Ändere unter [TradeIn]
+die Werte hinter =, speichere die Datei und starte das Spiel neu.
+Englische Kommentare in der INI erklären alle 18 Optionen mit
+Standardwerten und zulässigen Werten. Pro Option genügt eine Zeile.
+
+Prüfe bei einem ungeklärten Verkauf vor dem Speichern Bargeld und Inventar.
+Lade bei Abweichungen den früheren Spielstand. Die separate Historie unter
+%LOCALAPPDATA%\TradeIn kann den Ankauf nach einem Abbruch sperren. Behalte
+sie. Entferne bei beendetem Spiel nur TradeIn.asi, TradeIn.ini und
+Localization\TradeIn aus mods. Gespeicherte Verkäufe bleiben bestehen.
+
+FRANÇAIS
+
+1. Fais une sauvegarde manuelle à part et ferme le jeu. Copie TradeIn.asi,
+   TradeIn.ini et Localization\TradeIn dans le dossier mods de VODKA, à
+   côté de ViceHook.dll. Fusionne les dossiers et conserve ton fichier INI
+   lors d’une mise à jour. Pour le français, choisis Language=fr.
+2. Sélectionne une arme que tu portes et que tu peux lâcher dans la roue
+   des armes. Compare sa valeur aux primes sur la carte. Quitte le menu
+   d’achat et engage la conversation avec l’armurier.
+3. Maintiens LT et appuie sur X pour « Vendre des armes ». Au clavier,
+   utilise X ou V. Parcours les offres avec haut et bas sur la croix, le
+   stick gauche ou les flèches. B, Échap ou Retour arrière permet de revenir.
+   Une pression sur A ou Entrée lance immédiatement le retrait de l’arme.
+   Dès que le jeu le confirme, TradeIn te paie une seule fois. Attends le
+   paiement avant de recharger ta partie.
+
+Par défaut, chaque magasin reprend deux armes sur 24 heures de jeu.
+Chaque place se libère séparément. Le paiement doit tenir en entier dans
+la limite de 20 000 $ en espèces. Les armes légendaires sont protégées par
+défaut.
+
+Ferme le jeu et fais une copie de mods\TradeIn.ini. Modifie les valeurs
+après = dans la section [TradeIn], enregistre le fichier et relance le jeu.
+Les commentaires en anglais du fichier expliquent les 18 réglages, leurs
+valeurs par défaut et les plages autorisées. Garde une ligne par réglage.
+
+En cas de vente incertaine, vérifie ton argent et ton inventaire avant de
+sauvegarder. En cas d’écart, recharge ta sauvegarde précédente. Garde
+l’historique séparé dans %LOCALAPPDATA%\TradeIn. Une vente interrompue peut
+y bloquer les reprises. Pour désinstaller le mod, ferme le jeu et retire
+uniquement TradeIn.asi, TradeIn.ini et Localization\TradeIn de mods. Les
+ventes sauvegardées restent acquises.
+
+Credits and third-party licenses / Hinweise / Crédits et licences
+NOTICES.txt
