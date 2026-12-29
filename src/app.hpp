@@ -31,7 +31,7 @@ struct Application {
     Stock stock{};
     bool canTrade() const {return stock==Stock::sale || stock==Stock::handIn;}
     MerchantAction action;
-    Prompt value,entry,feedback,confirm,back,event;
+    Prompt value,entry,feedback{2},confirm{1},back,event{3};
     bool locations{};
     Point lastShop{},lastBranch{};
     Special nearby{};
@@ -49,10 +49,7 @@ struct Application {
             return false;
         }
         cfg=settings();
-        if (!matches(promptChecks) || !api.supports(n::prompts)) {
-            api.log("TradeIn: native interaction prompts unavailable. Disabled.");
-            return false;
-        }
+        if (!selectPrompts()) return false;
         if (!matches(retailChecks)) {
             api.log("TradeIn: incompatible purchase price lookup. Disabled.");
             return false;
@@ -75,7 +72,7 @@ struct Application {
         cooldown.hints=shopEnabled && matches(hintChecks);
         counterMenu=targeted && api.supports(n::actionUi);
         shopEnabled=counterMenu;
-        api.report("TradeIn 1.0: wheel=%d merchant=%d target=%d inlineX=%d counterMenu=%d preview=%d clocks=%d hints=%d quota=%d/%dh.",
+        api.report("TradeIn 1.0.1: wheel=%d merchant=%d target=%d inlineX=%d counterMenu=%d preview=%d clocks=%d hints=%d quota=%d/%dh.",
             cfg.wheel,shopEnabled,targeted,inlineAction,counterMenu,preview,cooldown.markers,cooldown.hints,cfg.limit,cfg.hours);
         if (!shopEnabled) api.log("TradeIn: unsupported wallet or native menu. No sales.");
         const auto& prices=cfg.pricing;

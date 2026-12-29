@@ -39,7 +39,7 @@ BOOL APIENTRY DllMain(HMODULE self,DWORD why,LPVOID terminating) {
     using namespace trade;
     if (why==DLL_PROCESS_ATTACH) {
         module=self;
-        if (!api.bind()) return FALSE;
+        if (!api.bind() || !modhost::sameProvider(api.reg)) return FALSE;
         api.listen(keyboard);
         api.reg(self,run);
     } else if (why==DLL_PROCESS_DETACH && !terminating && api.unreg) {

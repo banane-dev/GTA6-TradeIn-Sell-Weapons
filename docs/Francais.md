@@ -1,6 +1,6 @@
 # TradeIn · Revendre ses armes dans GTA VI
 
-[**Télécharger la v1.0 (ZIP)**](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/download/v1.0/TradeIn-1.0-VODKA.zip) · [ASI seule](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/download/v1.0/TradeIn.asi) · [TradeIn.ini](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/download/v1.0/TradeIn.ini) · [Notes de version](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/tag/v1.0)
+[**Télécharger la v1.0.1 (ZIP)**](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/download/v1.0.1/TradeIn-1.0.1-VODKA.zip) · [ASI seule](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/download/v1.0.1/TradeIn.asi) · [TradeIn.ini](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/download/v1.0.1/TradeIn.ini) · [Notes de version](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/tag/v1.0.1)
 
 **Mode Histoire** · [English](../README.md) · [Deutsch](Deutsch.md) · [Prix des 90 modèles](Prix.md) · [Réglages](#personnaliser-tradein)
 
@@ -23,11 +23,17 @@ Le **couteau de survie** vaut **110 $** dans la roue et au comptoir. L’armuri�
 
 ## Installation
 
-Il te faut GTA VI **1.0.2.1** (build **1794606036**, Windows x64), VODKA et ViceHook. La version de référence de ViceHook est la 0.3.4. Le mod est réservé au jeu solo.
+**GTA VI en mode Histoire 1.0.2.1** sous Windows x64 (build 1794606036). Mode solo uniquement. Utilisez une seule version de ViceHook.
 
-1. Prends **TradeIn-1.0-VODKA.zip** dans les fichiers de la version et ferme le jeu.
-2. Dans VODKA, ouvre **Mods → Folders → Open folder**. Copie `TradeIn.asi`, `TradeIn.ini` et le dossier `Localization\TradeIn` dans `mods`, à côté de `ViceHook.dll`. Fusionne les dossiers pour conserver les autres traductions.
-3. Active les mods natifs et ViceHook dans ton profil. Lance le mode Histoire et sélectionne une arme ordinaire que tu peux lâcher.
+1. Faites une sauvegarde manuelle à part. Fermez le jeu et décompressez le ZIP.
+2. Copiez `TradeIn.asi`, `TradeIn.ini` et `Localization\TradeIn` dans **un seul** dossier.
+   - **VISE avec son interface ViceHook** — utilisez `plugins` à côté de l’exécutable, y compris sur VODKA Continued avec VISE. Sur LarpMoreBetter, il s’agit généralement de `bin\plugins`.
+   - **ViceHook autonome** sur VODKA, larp ou un autre environnement compatible — activez les mods natifs et utilisez le dossier `mods` actif contenant `ViceHook.dll`.
+3. Conservez votre fichier INI lors des mises à jour. Fusionnez les dossiers Localization. Relancez le jeu en mode Histoire. Sélectionnez une arme que vous pouvez lâcher. Fermez le menu d’achat et regardez le vendeur. Maintenez LT et appuyez sur X, ou utilisez X ou V au clavier.
+
+**Erreur 1114 ou 126 ?** Vérifiez que le chargeur fournit ViceHook et qu’il existe une seule copie de ce fichier ASI. Après redémarrage, consultez `Vise.log` pour VISE ou `ViceHook.log` pour ViceHook autonome.
+
+Activez la surcouche pour les indications de secours. Conservez `%LOCALAPPDATA%\TradeIn`. En cas de doute, vérifiez l’argent et l’inventaire avant de sauvegarder.
 
 Le fichier **TradeIn.asi** proposé séparément est identique à celui du ZIP. Remplace uniquement ce fichier pour garder tes réglages et tes traductions lors d’une mise à jour. Sans fichier INI, le mod utilise les valeurs par défaut. L’anglais et l’allemand sont intégrés. Le ZIP comprend le fichier INI commenté et les 18 traductions.
 
@@ -61,17 +67,17 @@ Tu peux revendre les armes ramassées ou achetées que ton personnage porte et p
 
 ## Personnaliser TradeIn
 
-Ferme le jeu et fais une copie de `mods\TradeIn.ini`. Modifie les valeurs après `=` dans la section `[TradeIn]`, enregistre le fichier et relance le jeu. Les commentaires en anglais de [TradeIn.ini](../TradeIn.ini) expliquent les 18 réglages, leurs valeurs par défaut et les plages autorisées, avec des exemples.
+Ferme le jeu et fais une copie de `TradeIn.ini`. Modifie les valeurs après `=` dans la section `[TradeIn]`, enregistre le fichier et relance le jeu. Les commentaires en anglais de [TradeIn.ini](../TradeIn.ini) expliquent les 18 réglages, leurs valeurs par défaut et les plages autorisées, avec des exemples.
 
 Pour autoriser **quatre ventes par magasin sur douze heures de jeu**, choisis `SalesPerShop=4` et `WindowHours=12`. Chaque place se libère séparément. Avec `Language=fr`, les menus du mod passent en français. Les noms des objets suivent la langue du jeu.
 
 ## Aide et désinstallation
 
 - **Option grisée ?** Vérifie que le paiement entier tient dans la limite de **20 000 $** en espèces, que le magasin peut encore reprendre une arme et que tu peux la lâcher.
-- **Option absente ?** Cherche `TradeIn 1.0:` et `merchant=1` dans `mods\ViceHook.log`. Certaines armes n’ont pas d’aperçu en magasin. Si tu peux sélectionner la ligne, tu peux vendre l’arme au prix indiqué.
+- **Option absente ?** Cherche `TradeIn 1.0.1:` et `merchant=1` dans `Vise.log` ou `ViceHook.log`. Certaines armes n’ont pas d’aperçu en magasin. Si tu peux sélectionner la ligne, tu peux vendre l’arme au prix indiqué.
 - **« Remettre … déjà payée » ?** Cette option concerne une ancienne transaction. Utilise-la uniquement si tu as déjà reçu la somme et portes toujours l’arme. Elle ne donne lieu à aucun nouveau paiement.
 - **Vente incertaine ?** Vérifie ton argent et ton inventaire avant de sauvegarder. En cas d’écart, recharge ta sauvegarde précédente. Le retrait et le paiement sont distincts. TradeIn ne relance pas automatiquement un paiement incertain. Garde l’historique dans `%LOCALAPPDATA%\TradeIn`. Les sauvegardes qui partagent le même inventaire utilisent cet historique. Une vente interrompue peut y bloquer les reprises.
-- **Désinstallation** · Ferme le jeu et retire uniquement `TradeIn.asi`, `TradeIn.ini` et `Localization\TradeIn` de `mods`.
+- **Désinstallation** · Ferme le jeu et retire uniquement `TradeIn.asi`, `TradeIn.ini` et `Localization\TradeIn`.
 
 Les trois captures en jeu montrent la roue, l’option de vente et les offres. La couverture et le guide associent des captures en jeu à des icônes générées par IA.
 

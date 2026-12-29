@@ -60,6 +60,7 @@ API void setPad(WORD buttons) {pad=buttons;}
 API unsigned blocked() {const auto was=mask;mask=0;return was;}
 API void* getGameBase() {return image;}
 API BOOL gameInView() {return TRUE;}
+API void drawText(const char*,float,float,float,unsigned,int) {}
 API void keyboardHandlerRegister(KeyListener k) {keys=k;}
 API void keyboardHandlerUnregister(KeyListener k) {if (keys==k) keys=nullptr;}
 API void blockGameInput(unsigned bits) {mask=bits;}

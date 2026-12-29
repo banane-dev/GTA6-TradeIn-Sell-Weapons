@@ -1,6 +1,6 @@
 # TradeIn · Waffen beim Händler verkaufen in GTA VI
 
-[**Version 1.0 herunterladen (ZIP)**](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/download/v1.0/TradeIn-1.0-VODKA.zip) · [Nur ASI](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/download/v1.0/TradeIn.asi) · [TradeIn.ini](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/download/v1.0/TradeIn.ini) · [Versionshinweise](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/tag/v1.0)
+[**Version 1.0.1 herunterladen (ZIP)**](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/download/v1.0.1/TradeIn-1.0.1-VODKA.zip) · [Nur ASI](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/download/v1.0.1/TradeIn.asi) · [TradeIn.ini](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/download/v1.0.1/TradeIn.ini) · [Versionshinweise](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/tag/v1.0.1)
 
 **Story-Modus** · [English](../README.md) · [Français](Francais.md) · [Preise aller 90 Modelle](Preisliste.md) · [Einstellungen](#tradein-anpassen)
 
@@ -23,11 +23,17 @@ Für das **Survivalmesser** zeigt das Waffenrad **110 GTA-Dollar** an. Genau die
 
 ## Installation
 
-Du brauchst GTA VI **1.0.2.1** (Build **1794606036**, Windows x64), VODKA und ViceHook. Die Referenzversion von ViceHook ist 0.3.4. Nur für den Einzelspieler.
+**GTA VI Story-Modus 1.0.2.1** für Windows x64 (Build 1794606036). Nur Einzelspieler. Verwende genau eine ViceHook-Variante.
 
-1. Wähle im Release **TradeIn-1.0-VODKA.zip** und beende das Spiel.
-2. Öffne in VODKA **Mods → Folders → Open folder**. Kopiere `TradeIn.asi`, `TradeIn.ini` und `Localization\TradeIn` nach `mods` neben `ViceHook.dll`. Führe die Ordner zusammen, damit andere Übersetzungen erhalten bleiben.
-3. Aktiviere native Mods und ViceHook im Profil. Starte den Story-Modus und markiere im Waffenrad eine gewöhnliche Waffe, die du ablegen kannst.
+1. Lege zuerst einen separaten manuellen Spielstand an. Schließe das Spiel und entpacke die ZIP-Datei.
+2. Kopiere `TradeIn.asi`, `TradeIn.ini` und `Localization\TradeIn` zusammen in **einen** Ordner.
+   - **VISE mit ViceHook-Brücke** — nutze `plugins` neben der EXE des Runners. Das gilt auch für VODKA Continued mit VISE. Bei LarpMoreBetter ist es meist `bin\plugins`.
+   - **Eigenständiges ViceHook** bei VODKA, larp oder einem kompatiblen Runner — aktiviere native Mods und nutze den aktiven `mods`-Ordner mit `ViceHook.dll`.
+3. Behalte beim Update deine INI. Führe die Localization-Ordner zusammen. Starte das Spiel neu und lade den Story-Modus. Markiere im Waffenrad eine ablegbare Waffe. Schließe im Waffenladen das Kaufmenü und sieh den Verkäufer an. Halte LT und drücke X, auf der Tastatur X oder V.
+
+**Ladefehler 1114 oder 126?** Prüfe, ob der gewählte Loader ViceHook bereitstellt und die ASI nur einmal installiert ist. Prüfe nach dem Neustart `Vise.log` bei VISE oder `ViceHook.log` bei eigenständigem ViceHook.
+
+Aktiviere das Overlay für Ersatzhinweise. Behalte `%LOCALAPPDATA%\TradeIn`. Prüfe bei Unstimmigkeiten Bargeld und Inventar vor dem Speichern.
 
 Die einzelne **TradeIn.asi** ist identisch mit der Datei im ZIP. Für ein Update kannst du nur die ASI ersetzen und deine Einstellungen behalten. Ohne INI gelten die Standardwerte. Englisch und Deutsch sind eingebaut. Das ZIP enthält die kommentierte INI und alle 18 Sprachdateien.
 
@@ -61,17 +67,17 @@ Verkaufen kannst du getragene, ablegbare Fundwaffen und gekaufte Waffen deiner a
 
 ## TradeIn anpassen
 
-Beende das Spiel und sichere `mods\TradeIn.ini`. Ändere im Abschnitt `[TradeIn]` die Werte hinter `=`, speichere die Datei und starte das Spiel neu. In [TradeIn.ini](../TradeIn.ini) stehen die englischen Erklärungen zu allen 18 Optionen mit Standardwerten, Wertebereichen und Beispielen.
+Beende das Spiel und sichere `TradeIn.ini`. Ändere im Abschnitt `[TradeIn]` die Werte hinter `=`, speichere die Datei und starte das Spiel neu. In [TradeIn.ini](../TradeIn.ini) stehen die englischen Erklärungen zu allen 18 Optionen mit Standardwerten, Wertebereichen und Beispielen.
 
 Für **vier Verkäufe je Filiale in zwölf Spielstunden** setzt du `SalesPerShop=4` und `WindowHours=12`. Jeder Platz wird einzeln frei. Mit `Language=de` stellst du die Mod auf Deutsch. Originale Gegenstandsnamen folgen der Spielsprache.
 
 ## Hilfe und Deinstallation
 
 - **Verkauf grau?** Prüfe, ob die ganze Auszahlung ins Bargeld passt. Genau **20.000 GTA-Dollar** sind erlaubt. Prüfe außerdem das Filiallimit und ob du die Waffe ablegen kannst.
-- **Option fehlt?** Suche in `mods\ViceHook.log` nach `TradeIn 1.0:` und `merchant=1`. Manche Waffen haben kein Vorschaumodell. Du kannst sie zum angezeigten Preis verkaufen, wenn der Eintrag auswählbar ist.
+- **Option fehlt?** Suche in `Vise.log` oder `ViceHook.log` nach `TradeIn 1.0.1:` und `merchant=1`. Manche Waffen haben kein Vorschaumodell. Du kannst sie zum angezeigten Preis verkaufen, wenn der Eintrag auswählbar ist.
 - **„Abgeben – bereits bezahlt“?** Das betrifft nur ältere Buchungen. Nutze den Eintrag nur, wenn du den Betrag schon erhalten hast und die Waffe noch trägst. Dafür gibt es keine weitere Gutschrift.
 - **Verkauf ungeklärt?** Prüfe Bargeld und Inventar vor dem Speichern. Lade bei Abweichungen den früheren Spielstand. Entnahme und Gutschrift erfolgen getrennt. Die Mod wiederholt eine unklare Auszahlung nicht automatisch. Die Historie unter `%LOCALAPPDATA%\TradeIn` gilt für Spielstände mit derselben Inventar-ID und kann den Ankauf nach einem Abbruch sperren. Bewahre sie auf.
-- **Deinstallation** · Beende das Spiel und entferne nur `TradeIn.asi`, `TradeIn.ini` und `Localization\TradeIn` aus `mods`.
+- **Deinstallation** · Beende das Spiel und entferne nur `TradeIn.asi`, `TradeIn.ini` und `Localization\TradeIn`.
 
 Die drei Spielaufnahmen zeigen Waffenrad, Verkaufsoption und Preise. Titelbild und Anleitung kombinieren Spielaufnahmen mit KI-generierten Symbolen.
 

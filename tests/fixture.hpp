@@ -47,16 +47,18 @@ struct World {
     bool deferList{};
     std::vector<Entry> queuedRows;
     std::array<std::string,32> prompts{};
+    std::vector<std::string> overlay;
     Addr merchant{},config{},purchaseRow{};
     bool focusing{},unavailableSlot{},buyDisabled{},tradeEnabled{};
     int extra{},attached{},detached{},listOpens{};
     std::string actionTitle;
     int pressed{};
     bool quiet() const {
-        return actionTitle.empty() && std::all_of(prompts.begin(),prompts.end(),[](auto& s){return s.empty();});
+        return overlay.empty() && actionTitle.empty() && std::all_of(prompts.begin(),prompts.end(),[](auto& s){return s.empty();});
     }
     bool shows(const std::string& str) const {
         if (actionTitle.find(str)!=std::string::npos) return true;
+        for (auto& s:overlay) if (s.find(str)!=std::string::npos) return true;
         for (auto& s:prompts) if (s.find(str)!=std::string::npos) return true;
         return false;
     }

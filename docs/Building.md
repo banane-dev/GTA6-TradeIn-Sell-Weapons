@@ -28,4 +28,4 @@ The [catalog](../src/catalog.inc) is ready to build. Optional regeneration uses 
 
 With `pefile` installed, `python tests/verify.py --help` lists the local file arguments for an additional read-only check. Provide the supported game image, ViceHook DLL and the matching native database. Pass `--zip` with the installation ZIP to check its contents. These reference files are external and unnecessary for the standard build.
 
-The public plugin version is **1.0**. The build check still requires game build **1794606036**. The sales history format and the folder `%LOCALAPPDATA%\TradeIn` stay compatible with existing histories. The optional checks for Switchboard and SaddleGear handle shared map features. Neither plugin is required.
+The public plugin version is **1.0.1**. The build check still requires game build **1794606036**. The sales history format and the folder `%LOCALAPPDATA%\TradeIn` stay compatible with existing histories. The optional checks for Switchboard and SaddleGear handle shared map features. Neither plugin is required.

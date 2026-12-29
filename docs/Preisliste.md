@@ -1,4 +1,4 @@
-# TradeIn 1.0 · Verkaufspreise
+# TradeIn 1.0.1 · Verkaufspreise
 
 [English](Prices.md) · [Deutsch](Preisliste.md) · [Français](Prix.md)
 

@@ -1,4 +1,4 @@
-# TradeIn 1.0 · Prix de reprise
+# TradeIn 1.0.1 · Prix de reprise
 
 [English](Prices.md) · [Deutsch](Preisliste.md) · [Français](Prix.md)
 

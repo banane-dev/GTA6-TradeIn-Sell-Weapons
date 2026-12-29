@@ -63,7 +63,7 @@ struct Cooldown {
     U64 next{},hideAt{};
     std::int64_t release{};
     Point visit{};
-    Prompt fallback;
+    Prompt fallback{4};
     std::vector<ShopClock> attached;
 
     template<class Backend>
@@ -109,7 +109,8 @@ struct Cooldown {
     template<class Backend>
     void sync(const History& history,int clock,const Settings& cfg,msg::Text tr,U64 now,Backend& game,
               Entity ped,bool foreground) {
-        if (fallback.handle && (now>=hideAt || !foreground)) fallback.clear();
+        if (now>=hideAt || !foreground) fallback.clear();
+        else fallback.drawLabel();
         if (now<next && (!release || clock<release)) return;
         next=now+750;
         const auto full=history.full(clock,cfg);

@@ -25,11 +25,12 @@ inline constexpr Signature carryChecks[]={
     {0x4FA9510,{0x48,0x85,0xC9,0x74,0x06,0x8A,0x41,0x18,0x24,0x01,0xC3,0x31,0xC0,0xC3,0xCC,0xCC}},
     {0x2EC1020,{0x41,0x57,0x41,0x56,0x41,0x55,0x41,0x54,0x56,0x57,0x55,0x53,0x48,0x81,0xEC,0x88}}
 };
+inline bool matchesOne(const Signature& f) {
+    BYTE bytes[16]{};
+    return readBytes(image+f.offset,bytes,sizeof(bytes)) && !std::memcmp(bytes,f.bytes,sizeof(bytes));
+}
 template<size_t N> bool matches(const Signature (&table)[N]) {
-    for (auto& f:table) {
-        BYTE bytes[16]{};
-        if (!readBytes(image+f.offset,bytes,sizeof(bytes)) || std::memcmp(bytes,f.bytes,sizeof(bytes))) return false;
-    }
+    for (auto& f:table) if (!matchesOne(f)) return false;
     return true;
 }
 struct Balance { Addr purse{}; int amount{}; Addr query{}; };

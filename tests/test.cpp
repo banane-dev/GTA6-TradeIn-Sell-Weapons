@@ -218,14 +218,16 @@ void hook(U32 build=buildStamp,U64 missing=0) {
 }
 void plugin() {
     for (const auto& check:retailChecks) put(image+check.offset,check.bytes);
-    for (int mode=0;mode<4;++mode) {
-        hook(buildStamp+(mode==0),mode==1 ? n::canDrop : 0);
+    for (int mode=0;mode<7;++mode) {
+        hook(buildStamp+(mode==0),mode==1 ? n::canDrop : mode==4 ? n::setEnabled : 0);
         const auto dll=LoadLibraryW(L"TradeIn.asi");
         CHECK(dll);
-        if (mode==3) for (const auto& check:promptChecks) put(image+check.offset,check.bytes);
+        if (mode>=3) for (const auto& check:promptChecks) put(image+check.offset,check.bytes);
+        if (mode==5) put(image+promptChecks[3].offset,BYTE{});
+        if (mode==6) put(image+promptChecks[1].offset,BYTE{});
         world.requests=0;
         const auto wait=advanceFiber();
-        if (mode<3) CHECK(wait==5000 && world.requests==0);
+        if (mode<3 || mode==6) CHECK(wait==5000 && world.requests==0);
         else {
             CHECK(wait==0 && world.requests>0);
             world.inShop=true;put(world.host+0x18,BYTE{0});
@@ -236,6 +238,60 @@ void plugin() {
         CHECK(FreeLibrary(dll) && stopped());
     }
     std::puts("Actual ASI OK: registration, wrong build, missing native, missing UI, disabled wallet, unload.");
+}
+void promptCompatibility() {
+    for (const auto& check:promptChecks) put(image+check.offset,check.bytes);
+    for (const auto& check:moneyChecks) put(image+check.offset,check.bytes);
+    for (const auto& check:carryChecks) put(image+check.offset,check.bytes);
+    for (const auto& check:storeChecks) put(image+check.offset,check.bytes);
+    for (auto id:n::prompts) {
+        hook(buildStamp,id);
+        Application<Sim,MockText> test;
+        CHECK(test.start() && test.shopEnabled && !api.directPrompts);
+    }
+    hook();
+    for (size_t i=0;i<std::size(promptChecks);++i) {
+        const auto& check=promptChecks[i];
+        put(image+check.offset,BYTE{});
+        Application<Sim,MockText> test;
+        const bool ok=test.start();
+        if (i<2) CHECK(!ok && !test.shopEnabled);
+        else CHECK(ok && test.shopEnabled && !api.directPrompts);
+        put(image+check.offset,check.bytes);
+    }
+    hook(buildStamp,n::setEnabled);
+    api.draw=nullptr;
+    CHECK(!selectPrompts());
+    static int created=0,deleted=0,drawn=0;
+    static bool accepted=true;
+    static std::string last;
+    api.draw=[](const char* text,float,float,float,U32,int){last=text;++drawn;};
+    api.hudCreate=[](const char*,U32 button){CHECK(button==n::contextX);++created;return accepted ? 13 : 0;};
+    api.hudShown=[](int id)->BOOL{return id==13;};
+    api.hudPressed=[](int id)->BOOL{return id==13;};
+    api.hudDelete=[](int id){CHECK(id==13);++deleted;};
+    CHECK(selectPrompts() && !api.directPrompts);
+    Sim game;
+    Prompt row;
+    CHECK(row.show(game,"Sell",n::contextX) && row.pressed());
+    CHECK(row.show(game,"Sell",n::contextX) && created==1 && !drawn);
+    CHECK(row.show(game,"Wait",n::contextX,false) && !row.pressed() && deleted==1 && last=="Wait");
+    CHECK(row.show(game,"Value") && !row.pressed() && created==1 && last=="Value");
+    accepted=false;
+    CHECK(row.show(game,"Sell",n::contextX) && !row.pressed() && !row.handle && last=="[X / V]  Sell");
+    CHECK(row.show(game,"Sell",n::contextX) && drawn==4 && created==2);
+    row.clear();
+    CHECK(!row.pressed() && !world.pays && !world.removals && deleted==1);
+    accepted=true;
+    api.hudShown=[](int)->BOOL{return FALSE;};
+    CHECK(row.show(game,"Open",n::contextX) && !row.pressed() && created==3);
+    CHECK(row.show(game,"Open",n::contextX) && !row.handle && deleted==2 && last=="[X / V]  Open");
+    CHECK(row.show(game,"Open",n::contextX) && created==3 && drawn==6);
+    row.clear();
+    CHECK(deleted==2 && !world.pays && !world.removals);
+    hook();
+    CHECK(selectPrompts() && api.directPrompts);
+    std::puts("Prompt compatibility OK: nine missing natives, four signatures, host lifetime, input and fallback.");
 }
 void adapters() {
     alignas(16) std::array<BYTE,0x300> data{};
@@ -702,8 +758,9 @@ void clocks() {
     world.notices=0;world.rejectHint=false;
     std::puts("Clock and HUD OK: existing styles, nearby shops, respawn, reuse, closure, retry, proximity and prompt fallback.");
 }
-void flow() {
-    hook();
+void flow(bool fallback) {
+    hook(buildStamp,fallback ? n::setEnabled : 0);
+    if (fallback) api.draw=[](const char* text,float,float,float,U32,int){world.overlay.emplace_back(text);};
     for (const auto& check:retailChecks) put(image+check.offset,check.bytes);
     for (const auto& check:moneyChecks) put(image+check.offset,check.bytes);
     for (const auto& check:carryChecks) put(image+check.offset,check.bytes);
@@ -716,10 +773,11 @@ void flow() {
     for (const auto& check:storeChecks) put(image+check.offset,check.bytes);
     Application<Sim,MockText> ui;
     CHECK(ui.start() && ui.shopEnabled && ui.targeted && ui.inlineAction && ui.cooldown.markers && ui.cooldown.hints);
+    CHECK(api.directPrompts!=fallback);
     CHECK(ui.cfg.limit==2);
     ui.cfg.limit=3; // Exercise a custom limit as well as the two-sale default.
     U64 now=1000;
-    auto frame=[&](int dt=20) {now+=dt;ui.tick(now);};
+    auto frame=[&](int dt=20) {world.overlay.clear();now+=dt;ui.tick(now);};
     auto key=[&](DWORD code,bool held) {keyboard(code,1,0,0,0,0,!held);frame();};
     auto pad=[&](WORD mask) {setPad(mask);frame();};
     auto hold=[&]() {for (int i=0;i<7;++i) frame(100);};
@@ -837,7 +895,8 @@ void flow() {
     world.focusing=false;frame();world.focusing=true;frame();
     CHECK(!world.tradeEnabled && world.extra && !world.buyDisabled);
     ui.inlineAction=false;ui.action.clear();frame();
-    CHECK(ui.entry.handle && !ui.entry.enabled && ui.entry.action==n::contextX);
+    CHECK((fallback ? (!ui.entry.handle && world.shows(ui.entry.label) && !ui.entry.label.empty()) : ui.entry.handle!=0)
+        && !ui.entry.enabled && ui.entry.action==n::contextX);
     world.pressed=ui.entry.handle;frame();pad(0x4000);pad(0);world.pressed=0;
     ui.inlineAction=true;world.unavailableSlot=true;frame();
     CHECK(world.shows("[V]") && !ui.entry.enabled);
@@ -870,7 +929,7 @@ void flow() {
     enter();
     const auto writes=world.viewWrites;
     world.heading=-.8f;world.pitch=.8f;world.lookX=world.lookY=false;
-    setPad(0x1000);ui.tick(now+=40,false);
+    setPad(0x1000);world.overlay.clear();ui.tick(now+=40,false);
     CHECK(world.heading==.43f && world.pitch==-.13f && world.viewWrites==writes+1);
     CHECK(world.lookX && world.lookY && blocked()==7);
     world.otherCamera=true;frame();CHECK(world.viewWrites==writes+1);
@@ -893,7 +952,7 @@ void flow() {
     CHECK(!world.pays && world.removals==1 && ui.exchange.busy());
     CHECK(!ui.showcase.ready && !ui.showcase.copy && world.displayDeletes==deleted+1);
     CHECK(ui.store.rows.size()==1 && !ui.store.rows[0].enabled && ui.menu.items.empty());
-    ui.tick(now+=3200,false);
+    world.overlay.clear();ui.tick(now+=3200,false);
     CHECK(ui.exchange.busy() && !world.pays);
     pad(0);frame();frame();
     CHECK(ui.store.rows.size()==5 && ui.menu.items.size()==3 && ui.menu.index==0 && ui.menu.items[0].guid==id(100));
@@ -1039,7 +1098,8 @@ void flow() {
     std::puts("Direct sale OK: same-frame removal with A or Enter, delayed HUD, owned knife stowed, exact $110 paid once.");
     std::puts("Full simulation OK: selector, merchant, keyboard, controller, price parity, payout, limit, shop clock, HUD and expiry.");
 }
-int main() {
+int main(int argc,char** argv) {
+    const bool fallback=argc==2 && !std::strcmp(argv[1],"--fallback");
     // All persistent fixtures live below build/test, isolated from the user.
     wchar_t current[1024]{};
     CHECK(GetCurrentDirectoryW(1024,current));
@@ -1048,7 +1108,8 @@ int main() {
     CHECK(SetEnvironmentVariableW(L"LOCALAPPDATA",dir.c_str()));
     world.prepare();setupRetail();catalog();configuration(dir);history();payments();specials();
     bodyCheck=[](const Player&,U32,Guid){return true;};
-    plugin();adapters();checkCard();inventory();wheelConfigurations();legendaryDisplay(dir);legendarySale();retainedSale();pickupSale();merchantScreen();clocks();flow();
+    plugin();promptCompatibility();adapters();checkCard();inventory();wheelConfigurations();legendaryDisplay(dir);legendarySale();retainedSale();pickupSale();merchantScreen();clocks();flow(fallback);
+    std::puts(fallback ? "Full flow with missing prompt native passed." : "Full flow with direct prompts passed.");
     CHECK(VirtualFree(reinterpret_cast<void*>(image),0,MEM_RELEASE));
     std::printf("PASS (%d checks)\n",checks);
 }

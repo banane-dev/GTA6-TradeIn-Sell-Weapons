@@ -1,6 +1,6 @@
 # TradeIn · Sell Weapons at Gun Shops in GTA VI
 
-[**Download v1.0 (ZIP)**](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/download/v1.0/TradeIn-1.0-VODKA.zip) · [ASI only](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/download/v1.0/TradeIn.asi) · [TradeIn.ini](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/download/v1.0/TradeIn.ini) · [Release notes](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/tag/v1.0)
+[**Download v1.0.1 (ZIP)**](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/download/v1.0.1/TradeIn-1.0.1-VODKA.zip) · [ASI only](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/download/v1.0.1/TradeIn.asi) · [TradeIn.ini](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/download/v1.0.1/TradeIn.ini) · [Release notes](https://github.com/banane-dev/GTA6-TradeIn-Sell-Weapons/releases/tag/v1.0.1)
 
 **Story Mode** · [Install](docs/INSTALL.txt) · [Deutsch](docs/Deutsch.md) · [Français](docs/Francais.md) · [All 90 prices](docs/Prices.md) · [TradeIn.ini](TradeIn.ini)
 
@@ -25,11 +25,17 @@ The **Survival Knife** shows **$110** on the wheel and at the counter. The selec
 
 ## Install
 
-Designed for **GTA VI 1.0.2.1** (build **1794606036**, Windows x64) with **VODKA** and **ViceHook**. The reference loader is ViceHook 0.3.4. Single-player only.
+**GTA VI Story Mode 1.0.2.1** on Windows x64 (build 1794606036). Single-player only. Use one ViceHook provider.
 
-1. Choose **TradeIn-1.0-VODKA.zip** under release assets. Close the game.
-2. In VODKA, open **Mods → Folders → Open folder**. Copy `TradeIn.asi`, `TradeIn.ini` and the `Localization\TradeIn` folder into `mods` beside `ViceHook.dll`. Merge the folders so other translations stay in place.
-3. Enable native mods and ViceHook in your profile. Start Story Mode and highlight an ordinary weapon you can drop.
+1. Make a separate manual save first. Close the game and extract the ZIP.
+2. Copy `TradeIn.asi`, `TradeIn.ini` and `Localization\TradeIn` together into **one** folder.
+   - **VISE with its ViceHook bridge** — use `plugins` beside the runner EXE. This includes VODKA Continued with VISE. LarpMoreBetter usually uses `bin\plugins`.
+   - **Standalone ViceHook** on VODKA, larp or another compatible runner — enable native mods and use the active `mods` folder containing `ViceHook.dll`.
+3. Keep your existing INI when updating. Merge the Localization folders. Restart the game and load Story Mode. Highlight a droppable weapon on the wheel. At a gun shop, close the buying menu and face the clerk. Hold LT and press X, or use X or V on the keyboard.
+
+**Load error 1114 or 126?** Check that the selected loader provides ViceHook and that there is only one copy of this ASI. Check `Vise.log` for VISE or `ViceHook.log` for standalone ViceHook after restarting.
+
+Enable the overlay for fallback labels. Keep `%LOCALAPPDATA%\TradeIn`. If a sale looks wrong, check cash and inventory before saving.
 
 **Updating?** The separate **TradeIn.asi** is the same binary as the one in the ZIP. Replace only the ASI to keep your current INI and translations. The plugin can use defaults without an INI and has English and German built in. The ZIP includes the documented INI and all 18 languages. The game, launcher and loader are separate requirements.
 
@@ -85,17 +91,17 @@ For an eligible legendary Wortham W-10, the default multiplier raises the $290 r
 
 ## Customize TradeIn
 
-Close the game and back up `mods\TradeIn.ini`. Change the values after `=` in the existing `[TradeIn]` section, save the file and restart the game. [TradeIn.ini](TradeIn.ini) explains all 18 settings in English, with defaults, allowed values and examples.
+Close the game and back up `TradeIn.ini`. Change the values after `=` in the existing `[TradeIn]` section, save the file and restart the game. [TradeIn.ini](TradeIn.ini) explains all 18 settings in English, with defaults, allowed values and examples.
 
 For **four sales per shop in a rolling 12-hour window**, set `SalesPerShop=4` and `WindowHours=12`. Each sale occupies its own slot. When updating, keep your file and add any missing keys you want to change.
 
 ## Troubleshooting and removal
 
-- **No option at the counter?** Check `mods\ViceHook.log` for `TradeIn 1.0:` and `merchant=1`. A wheel value alone does not confirm that sales are available. The plugin checks the game build and required interfaces at startup.
+- **No option at the counter?** Check `Vise.log` or `ViceHook.log` for `TradeIn 1.0.1:` and `merchant=1`. A wheel value alone does not confirm that sales are available. The plugin checks the game build and required interfaces at startup.
 - **No preview?** Some improvised melee weapons have no shop model. You can still sell an eligible weapon at the price in the list.
 - **“Hand in … already paid”?** This only applies to a legacy sale. Use it only if you already received the money and still carry that item. It removes that weapon without a second payout.
 - **Sale unresolved?** Stop and check your cash and inventory before saving. Removal and payment are separate game operations. If they disagree, load your backup. TradeIn won't retry an uncertain payment. An interrupted sale can keep trading locked. Preserve `%LOCALAPPDATA%\TradeIn`. This history is shared by saves with the same inventory and can outlast a save reload.
-- **Uninstall** with the game closed. Remove only `TradeIn.asi`, `TradeIn.ini` and `Localization\TradeIn` from `mods`. Keep the shared localization folder and your sales history.
+- **Uninstall** with the game closed. Remove only `TradeIn.asi`, `TradeIn.ini` and `Localization\TradeIn`. Keep the shared localization folder and your sales history.
 
 ## Build and verification
 

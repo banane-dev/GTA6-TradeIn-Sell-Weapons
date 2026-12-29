@@ -1,4 +1,4 @@
-# TradeIn 1.0 · Resale prices
+# TradeIn 1.0.1 · Resale prices
 
 [English](Prices.md) · [Deutsch](Preisliste.md) · [Français](Prix.md)
 

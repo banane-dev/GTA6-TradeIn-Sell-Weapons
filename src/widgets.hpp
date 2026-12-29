@@ -35,7 +35,35 @@ inline constexpr Signature promptChecks[]={
     {0x29E8D30,{0x56,0x48,0x83,0xEC,0x20,0xE8,0x36,0x38,0xED,0xFD,0x48,0x85,0xC0,0x74,0x1B,0x4C}},
     {0x0508D30,{0x48,0x85,0xC9,0x74,0x12,0x4D,0x85,0xC0,0x75,0x05,0xE9,0x81,0x01,0x00,0x00,0x4C}},
 };
-// All interaction and help prompts use the game's own HUD manager.
+// The lock pair also guards inventory changes and the service list. Only
+// the two prompt text functions and the prompt natives can be substituted.
+inline bool selectPrompts() {
+    api.directPrompts=true;
+    for (size_t i=0;i<std::size(promptChecks);++i) {
+        const auto& f=promptChecks[i];
+        if (matchesOne(f)) continue;
+        if (i<2) {
+            api.report("TradeIn: shared game lock mismatch at +%X. Disabled before inventory access.",f.offset);
+            return false;
+        }
+        api.report("TradeIn: prompt text unavailable at +%X.",f.offset);
+        api.directPrompts=false;
+    }
+    for (auto id:n::prompts) if (!api.available(id)) {
+        api.report("TradeIn: prompt native %016llX unavailable.",id);
+        api.directPrompts=false;
+    }
+    if (api.directPrompts) return true;
+    if (!api.draw) {
+        api.log("TradeIn: no safe prompt or text renderer. Disabled.");
+        return false;
+    }
+    api.log(api.managedPrompts() ? "TradeIn: using host HUD prompts and overlay text." :
+                                  "TradeIn: using overlay text and the usual keyboard and pad controls.");
+    return true;
+}
+
+// All direct interaction and help prompts use the game's own HUD manager.
 struct Widgets {
     static void lock() {reinterpret_cast<void(*)(Addr)>(image+0x4b40)(image+0xaad44e0);}
     static void unlock() {reinterpret_cast<void(*)(Addr)>(image+0x4d9dab0)(image+0xaad44e0);}
@@ -109,19 +137,54 @@ struct Widgets {
     }
 };
 struct Prompt {
+    explicit Prompt(int line=0):row(line) {}
+    int row{};
     int handle{};
     U32 action{};
     std::string label;
     bool enabled{};
-    bool valid() const {return handle && api.yes(n::hasPrompt,handle);}
-    bool pressed() const {return action && enabled && valid() && api.yes(n::hitPrompt,handle);}
+    bool managed{};
+    bool valid() const {return handle && (managed ? api.hudShown(handle)!=FALSE : api.yes(n::hasPrompt,handle));}
+    bool pressed() const {
+        return action && enabled && valid() && (managed ? api.hudPressed(handle)!=FALSE : api.yes(n::hitPrompt,handle));
+    }
     void clear() {
-        if (valid()) api.read(n::delPrompt,handle);
-        *this={};
+        if (managed && handle) api.hudDelete(handle);
+        else if (valid()) api.read(n::delPrompt,handle);
+        *this=Prompt(row);
+    }
+    void drawLabel() const {
+        if (handle || label.empty() || !api.draw) return;
+        const char* key=!enabled ? "" : action==n::contextX ? "[X / V]  " :
+                        action==n::accept ? "[A / Enter]  " : action==n::cancel ? "[B / Esc]  " : "";
+        api.draw((key+label).c_str(),.955f,.88f-.033f*row,.021f,enabled ? 0xffffffffu : 0xccccccffu,2);
+    }
+    bool showHost(const std::string& value,U32 button,bool interactive) {
+        // The script's existing input edge checks still govern the menu.
+        // Only enabled buttons own a prompt. Plain text must never bind a key.
+        if (action!=button || label!=value || enabled!=interactive) {
+            clear();
+            action=button;
+            enabled=interactive;
+            label=value;
+            if (button && enabled && api.managedPrompts()) {
+                handle=api.hudCreate(value.c_str(),button);
+                managed=handle!=0;
+            }
+        } else if (handle && !valid()) {
+            // Some bridges return a handle but cannot show it. Allow one
+            // frame, then keep the text fallback until the prompt changes.
+            api.hudDelete(handle);
+            handle=0;
+            managed=false;
+        }
+        drawLabel();
+        return handle || api.draw;
     }
     template<class Bridge>
     bool show(Bridge& bridge,const std::string& value,U32 button=0,bool interactive=true) {
         if (value.empty() || value.size()>255) {clear();return false;}
+        if (!api.directPrompts) return showHost(value,button,interactive);
         if (button!=action || !valid()) clear();
         const bool begin=!handle;
         if (begin) {

@@ -86,6 +86,13 @@ struct Hook {
     BOOL (*inView)(){};
     BOOL (*pad)(Pad*){};
     void (*block)(U32){};
+    int (*hudCreate)(const char*,U32){};
+    BOOL (*hudShown)(int){};
+    BOOL (*hudPressed)(int){};
+    void (*hudDelete)(int){};
+    void (*draw)(const char*,float,float,float,U32,int){};
+    bool directPrompts=true;
+    bool managedPrompts() const {return hudCreate && hudShown && hudPressed && hudDelete;}
 
     template<class T> static bool load(HMODULE dll,const char* name,T& fn) {
         auto address=GetProcAddress(dll,name);
@@ -96,6 +103,11 @@ struct Hook {
     bool bind() {
         auto dll=GetModuleHandleW(L"ViceHook.dll");
         if (!dll) return false;
+        load(dll,"hudPromptFor",hudCreate);
+        load(dll,"hudPromptShown",hudShown);
+        load(dll,"hudPromptPressed",hudPressed);
+        load(dll,"hudPromptDelete",hudDelete);
+        load(dll,"drawText",draw);
         return load(dll,"scriptRegister",reg) && load(dll,"scriptUnregister",unreg) &&
             load(dll,"keyboardHandlerRegister",listen) && load(dll,"keyboardHandlerUnregister",unlisten) &&
             load(dll,"scriptWait",wait) && load(dll,"logLine",log) &&
@@ -180,7 +192,7 @@ inline Settings readSettings(const wchar_t* file) {
     return cfg;
 }
 inline Settings settings() {
-    const auto path=l10n::iniPath(L"TradeIn");
+    const auto path=modhost::ini(L"TradeIn");
     return path.empty() ? Settings{} : readSettings(path.c_str());
 }
 inline bool paused() {

@@ -20,8 +20,9 @@ loader.parse_data_directories(directories=[0])
 exports={x.name.decode('ascii') for x in loader.DIRECTORY_ENTRY_EXPORT.symbols}
 header=Path('src/runtime.hpp').read_text(encoding='utf-8')
 requested=set(re.findall(r'load\(dll,"(\w+)"',header))
-assert requested<=exports, requested-exports
-assert not requested.intersection({'showNotification','drawRect','drawText','drawImage','createTexture'})
+optional={'hudPromptFor','hudPromptShown','hudPromptPressed','hudPromptDelete','drawText'}
+assert optional<=requested and (requested-optional)<=exports, (requested-optional)-exports
+assert not requested.intersection({'showNotification','drawRect','drawImage','createTexture'})
 assert game.FILE_HEADER.TimeDateStamp==1794606036 and game.OPTIONAL_HEADER.SizeOfImage==0xb06d000
 print(f'Verified build {game.FILE_HEADER.TimeDateStamp} and {len(requested&exports)} ViceHook exports')
 engine=''.join(Path('src',s).read_text(encoding='utf-8') for s in ('engine.hpp','widgets.hpp','store.hpp','showcase.hpp','retail.hpp','wheel.hpp','map.hpp','mapcard.hpp'))
@@ -100,16 +101,17 @@ print('Verified absence of all 14 actor, clip and attachment calls from the ASI'
 assert asi.FILE_HEADER.Machine==0x8664 and asi.FILE_HEADER.Characteristics&0x2000
 assert asi.OPTIONAL_HEADER.DllCharacteristics&0x4140==0x4140
 imports={lib.dll.decode().lower() for lib in asi.DIRECTORY_ENTRY_IMPORT}
-assert imports<={'kernel32.dll','user32.dll'},imports
+assert 'vicehook.dll' in imports and imports<={'kernel32.dll','user32.dll','vicehook.dll'},imports
 assert (Path('NOTICES.txt').read_bytes() in plugin_bytes)
 assert b'~fo|FontSize=54~' in plugin_bytes and b'~fo~' in plugin_bytes
-for removed in (b'drawText\0',b'drawRect\0',b'drawImage\0',b'showNotification\0',b'<html',b'WebView2'):
+assert b'drawText\0' in plugin_bytes and b'hudPromptFor\0' in plugin_bytes
+for removed in (b'drawRect\0',b'drawImage\0',b'showNotification\0',b'<html',b'WebView2'):
     assert removed not in plugin_bytes,removed
 assert plugin_bytes==Path('build/test/TradeIn.asi').read_bytes()
 assert (dist/'TradeIn.ini').read_bytes()==Path('TradeIn.ini').read_bytes()
 print(f'Checked x64 ASI, imported DLLs {sorted(imports)}, embedded notices and test binary identity')
-assert b"TradeIn 1.0: wheel=" in plugin_bytes
-assert (asi.VS_FIXEDFILEINFO[0].FileVersionMS, asi.VS_FIXEDFILEINFO[0].FileVersionLS) == (0x10000, 0)
+assert b"TradeIn 1.0.1: wheel=" in plugin_bytes
+assert (asi.VS_FIXEDFILEINFO[0].FileVersionMS, asi.VS_FIXEDFILEINFO[0].FileVersionLS) == (0x10000, 0x10000)
 if options.zip:
     files = {f"TradeIn.{ext}": dist / f"TradeIn.{ext}" for ext in ("asi", "ini")}
     files.update({"INSTALL.txt": Path("docs/INSTALL.txt"), "NOTICES.txt": Path("NOTICES.txt")})
